@@ -45,12 +45,40 @@ POST     /api/applications
 }
 ```
 
+## Approve a project application
+```
+POST    /api/applications/<id>/review
+```
+### Request
+```
+{
+    "action": "approve",
+    "approve_as": {
+        "project_name": "",
+        "project_domain_name": ""
+    }
+}
+```
+
+## Deny project application
+```
+POST     /api/applications/<id>/review
+```
+### Request
+```
+{
+    "action": "deny"
+    "reason": ""
+}
+```
+
 ## Get status of applied projects
 ```
 GET     /api/applications
 
 Supported queries:
-?status={approved|pending|canceled}
+?status={approved|denied|pending|canceled}
+?all=true  # admin only operation
 ```
 Note: canceled queries do not show by default.
 

@@ -9,3 +9,10 @@ Required information to be gathered during a project application.
 * sponsor: str
 * users: list of str
 * comments: str
+
+Additional metadata stored
+* owner: str
+* applied_at: time
+* reviewed_at: time
+* reviewed_by: time
+* approved_as: project_id
