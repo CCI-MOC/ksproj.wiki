@@ -13,3 +13,76 @@ GET     /api/projects/<project_name_or_id>/invitations
 # Accept an invitation
 POST    /api/invitations/<invitation_token>
 ```
+
+# Projects
+This is a proposed API and has not been implemented or finalized yet.
+
+## List projects you have access to
+```
+GET     /api/projects
+```
+### Response
+```
+[
+    {
+        "project_name": "",
+        "role": ""
+    },
+    ...
+]
+```
+
+## Apply for a new project
+```
+POST     /api/applications
+```
+### Request
+```
+{
+    "desired_project_name": "",
+    "descriptions": "",
+    "moc_contact": ""
+}
+```
+
+## Get status of applied projects
+```
+GET     /api/applications
+
+Supported queries:
+?status={approved|pending|canceled}
+```
+Note: canceled queries do not show by default.
+
+### Response
+```
+[
+    {
+        "application_id": "",
+        "desired_project_name": ""
+    },
+    ...
+]
+```
+
+## Delete application for project
+```
+DELETE  /api/applications/<application_id>
+```
+
+## Get more information about application
+```
+GET     /api/applications/<application_id>
+```
+
+### Response
+```
+{
+    "application_id": "",
+    "desired_project_name": "",
+    "owner": "",
+    "moc_contact": "",
+    "status": "pending|approved|canceled",
+    "approved_as": "approved_project_name"
+}
+```
